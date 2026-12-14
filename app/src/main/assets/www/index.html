@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Calc</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: #0f172a; color: #f8fafc;
+    }
+    .top { padding: 16px 20px; font-weight: 700; font-size: 15px; color: #94a3b8; }
+    .screen {
+      flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+      align-items: flex-end; padding: 20px; word-break: break-all;
+    }
+    .expr { font-size: 15px; color: #64748b; min-height: 22px; }
+    .val { font-size: 46px; font-weight: 800; letter-spacing: -1px; margin-top: 4px; }
+    .pad {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      padding: 16px; background: #1e293b; border-radius: 26px 26px 0 0;
+    }
+    button {
+      border: none; border-radius: 16px; padding: 17px 0; font-size: 20px; font-weight: 700;
+      background: #0f172a; color: #f8fafc; cursor: pointer;
+    }
+    button:active { transform: scale(0.94); }
+    .op { background: #115e59; color: #ccfbf1; }
+    .eq { background: #10b981; color: #022c22; grid-column: span 2; }
+    .clr { background: #9f1239; color: #ffe4e6; }
+  </style>
+</head>
+<body>
+  <div class="top">Smart Calc</div>
+  <div class="screen">
+    <div class="expr" id="e"></div>
+    <div class="val" id="v">0</div>
+  </div>
+  <div class="pad">
+    <button class="clr" onclick="clr()">AC</button>
+    <button class="op" onclick="del()">⌫</button>
+    <button class="op" onclick="add('%')">%</button>
+    <button class="op" onclick="add('/')">÷</button>
+    <button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button>
+    <button class="op" onclick="add('*')">×</button>
+    <button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button>
+    <button class="op" onclick="add('-')">−</button>
+    <button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button>
+    <button class="op" onclick="add('+')">+</button>
+    <button onclick="add('0')">0</button><button onclick="add('.')">.</button>
+    <button class="eq" onclick="calc()">=</button>
+  </div>
+  <script>
+    let s = '';
+    const v = document.getElementById('v'), e = document.getElementById('e');
+    function add(c) { s += c; v.textContent = s; }
+    function clr() { s = ''; v.textContent = '0'; e.textContent = ''; }
+    function del() { s = s.slice(0, -1); v.textContent = s || '0'; }
+    function calc() {
+      try {
+        if (!s) return;
+        e.textContent = s + ' =';
+        s = String(Number(Function('"use strict";return (' + s + ')')().toFixed(6)));
+        v.textContent = s;
+      } catch { v.textContent = 'Error'; s = ''; }
+    }
+  </script>
+</body>
+</html>
